@@ -25,8 +25,10 @@ const caseStudies = (await getCollection('caseStudies')).sort(
       {site.serviceAreas.map((area) => (
         <article class="card">
           <div class="card__inner stack">
-            <h2 style="font-size: 1.5rem;">{area.title}</h2>
-            <p>{area.body}</p>
+            <span class="meta">{area.title}</span>
+            <h2 style="font-size: 1.5rem;">{area.summary}</h2>
+            <p>{area.problem}</p>
+            <a href={`/services/${area.slug}`}>Read the service page</a>
           </div>
         </article>
       ))}
@@ -57,6 +59,18 @@ const caseStudies = (await getCollection('caseStudies')).sort(
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Who it is for</span>
+        <h2>Teams that need judgment, not more output.</h2>
+        <ul class="list">
+          {site.audience.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </article>
   </section>
 
   <section class="section">

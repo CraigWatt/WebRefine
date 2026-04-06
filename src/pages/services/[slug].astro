@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  return site.serviceAreas.map((service) => ({
+    params: { slug: service.slug },
+    props: { service }
+  }));
+}
+
+const { service } = Astro.props as { service: (typeof site.serviceAreas)[number] };
+---
+
+<BaseLayout title={service.title} description={service.summary}>
+  <article class="hero">
+    <span class="eyebrow">Service</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>{service.title}</h1>
+      <p class="lede">{service.summary}</p>
+    </div>
+    <p>{service.problem}</p>
+  </article>
+
+  <section class="section">
+    <div class="card card--pad-lg">
+      <div class="card__inner prose">
+        <h2>Approach</h2>
+        <ul>
+          {service.approach.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <h2>Outcome</h2>
+        <p>{service.outcome}</p>
+
+        <h2>What this usually looks like</h2>
+        <p>
+          A focused engagement begins with a short problem statement, a review of the current
+          system shape, and a clear discussion of trade-offs before any implementation work starts.
+        </p>
+        <p>
+          The goal is to reduce ambiguity quickly so the work can move toward decisions, not just
+          diagnostics.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -31,6 +31,26 @@ const featuredWriting = writing
   </section>
 
   <section class="section">
+    <div class="grid-2">
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="meta">What WebRefine is</span>
+          <h2>A consultancy homepage built to earn trust quickly.</h2>
+          <p>{site.about.summary}</p>
+          <p>{site.about.focus}</p>
+        </div>
+      </article>
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="meta">Why it exists</span>
+          <h2>To make the value easier to understand before the first call.</h2>
+          <p>{site.about.proof}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="section__head">
       <div class="stack">
         <span class="eyebrow">Platform</span>
@@ -59,24 +79,16 @@ const featuredWriting = writing
       <a href="/services">Services page</a>
     </div>
     <div class="grid-2">
-      <article class="card card--pad-lg">
-        <div class="card__inner stack">
-          <span class="meta">Service areas</span>
-          <h2>Architectures, delivery paths, and systems that can be operated calmly.</h2>
-          <ul class="list">
-            {site.serviceAreas.map((area) => <li>{area.title}</li>)}
-          </ul>
-        </div>
-      </article>
-      <article class="card card--pad-lg">
-        <div class="card__inner stack">
-          <span class="meta">Who it is for</span>
-          <h2>Teams that need judgment, not more output.</h2>
-          <ul class="list">
-            {site.audience.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-      </article>
+      {site.serviceAreas.map((area) => (
+        <article class="card card--pad-lg">
+          <div class="card__inner stack">
+            <span class="meta">{area.title}</span>
+            <h3>{area.summary}</h3>
+            <p>{area.problem}</p>
+            <a href={`/services/${area.slug}`}>Read the boilerplate page</a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 

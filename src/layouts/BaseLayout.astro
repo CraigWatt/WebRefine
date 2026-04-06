@@ -36,6 +36,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             <span>{site.name}</span>
           </a>
           <nav class="nav" aria-label="Primary">
+            <a href="/about" aria-current={currentPath === '/about' ? 'page' : undefined}>About</a>
             <a href="/platform" aria-current={currentPath === '/platform' ? 'page' : undefined}>Platform</a>
             <a href="/services" aria-current={currentPath === '/services' ? 'page' : undefined}>Services</a>
             <a href="/infra" aria-current={currentPath === '/infra' ? 'page' : undefined}>Infra</a>
