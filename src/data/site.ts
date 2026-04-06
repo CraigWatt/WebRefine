@@ -6,6 +6,20 @@ export const site = {
     'High-signal technical consultancy for agentic engineering, platform simplification, cloud infrastructure, and observability.',
   positioning:
     'I help teams make difficult systems legible, reduce operational drag, and ship with more judgment than noise.',
+  platform: [
+    {
+      title: 'Static-first site architecture',
+      body: 'Astro keeps the public layer fast, simple, and easy to reason about.'
+    },
+    {
+      title: 'Writing-led structure',
+      body: 'Essays, case studies, and notes are the product, not decoration around the product.'
+    },
+    {
+      title: 'Intentional design system',
+      body: 'Typography does the heavy lifting so the message stays higher signal than the interface.'
+    }
+  ],
   audience: [
     'Founders who need an operator, not a slide deck.',
     'Engineering leaders dealing with cloud sprawl, brittle delivery, or noisy observability.',
@@ -41,6 +55,20 @@ export const site = {
     {
       title: 'Media Systems and Observability',
       body: 'Pipelines, live workflows, telemetry, and incident visibility for systems that must stay coherent under load.'
+    }
+  ],
+  infra: [
+    {
+      title: 'Publishing workflow',
+      body: 'Markdown content is routed into Astro collections so the writing engine stays low-friction.'
+    },
+    {
+      title: 'Operational hygiene',
+      body: 'The site is kept static-first, with minimal client-side code and a small surface area to maintain.'
+    },
+    {
+      title: 'Deployment intent',
+      body: 'The public site is meant to be fast to deploy, easy to cache, and straightforward to evolve.'
     }
   ],
   engagementTypes: [
