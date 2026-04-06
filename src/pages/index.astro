@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const [caseStudies, writing] = await Promise.all([
+  getCollection('caseStudies'),
+  getCollection('writing')
+]);
+
+const featuredCaseStudies = caseStudies
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 2);
+
+const featuredWriting = writing
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout title={site.name} description={site.positioning}>
+  <section class="hero">
+    <span class="eyebrow">Technical consultancy · systems thinking · content engine</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Operator-level engineering, made legible.</h1>
+      <p class="lede">{site.positioning}</p>
+    </div>
+    <div class="hero__actions">
+      <a class="button" href="/contact">Talk about an engagement</a>
+      <a class="button-secondary" href="/work">See representative work</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="meta">What WebRefine is</span>
+          <h2>A consultancy homepage built to earn trust quickly.</h2>
+          <p>
+            WebRefine is not a generic portfolio. It is a narrow, high-signal presentation of how
+            systems are thought through, simplified, and made reliable.
+          </p>
+          <p>
+            The site is intentionally static-first, writing-led, and structured to support future
+            essays, case studies, and build notes without turning into a product disguised as a website.
+          </p>
+        </div>
+      </article>
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="meta">Who it is for</span>
+          <h2>Teams that need judgment, not more output.</h2>
+          <ul class="list">
+            {site.audience.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Core principles</span>
+        <h2>Signal over decoration.</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      {site.principles.map((principle) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Service areas</span>
+        <h2>Where the work tends to concentrate.</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      {site.serviceAreas.map((area) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <h3>{area.title}</h3>
+            <p>{area.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Selected work</span>
+        <h2>Representative engagements, framed around decisions.</h2>
+      </div>
+      <a href="/work">All work</a>
+    </div>
+    <div class="grid-2">
+      {featuredCaseStudies.map((caseStudy) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <div class="meta-row">
+              <span class="meta">{caseStudy.data.client}</span>
+              <span class="meta">{caseStudy.data.publishDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</span>
+            </div>
+            <h3>
+              <a href={`/work/${caseStudy.slug}`}>{caseStudy.data.title}</a>
+            </h3>
+            <p>{caseStudy.data.summary}</p>
+            <div class="tag-row">
+              {caseStudy.data.stack.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Writing</span>
+        <h2>Essays that explain how the system works.</h2>
+      </div>
+      <a href="/writing">All writing</a>
+    </div>
+    <div class="grid-3">
+      {featuredWriting.map((post) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <span class="meta">{post.data.publishDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</span>
+            <h3>
+              <a href={`/writing/${post.slug}`}>{post.data.title}</a>
+            </h3>
+            <p>{post.data.summary}</p>
+            <div class="tag-row">
+              {post.data.tags.slice(0, 2).map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">Now</span>
+          <h2>Current focus</h2>
+          <ul class="list">
+            {site.now.map((item) => <li>{item}</li>)}
+          </ul>
+          <a href="/now">Read the full now page</a>
+        </div>
+      </article>
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">Engagement styles</span>
+          <h2>How the consultancy work usually lands.</h2>
+          <ul class="list">
+            {site.engagementTypes.map((item) => <li>{item}</li>)}
+          </ul>
+          <div class="callout">
+            <p>
+              The goal is simple: help a team make better decisions faster, with less ceremony and
+              more confidence.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Contact</span>
+        <h2>Useful if you need a calm operator for a hard problem.</h2>
+        <p class="lede">
+          If you are hiring for an engagement that needs clear architecture, practical delivery, and
+          strong judgment under uncertainty, start with a direct email.
+        </p>
+        <div class="hero__actions">
+          <a class="button" href={`mailto:${site.email}`}>Email {site.email}</a>
+          <a class="button-secondary" href="/contact">Contact page</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

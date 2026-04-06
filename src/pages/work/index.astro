@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+const caseStudies = (await getCollection('caseStudies')).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+---
+
+<BaseLayout title="Work" description="Representative case studies focused on systems thinking, trade-offs, and outcomes.">
+  <section class="hero">
+    <span class="eyebrow">Work</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Case studies that explain decisions, not just deliverables.</h1>
+      <p class="lede">
+        These examples are framed to show how a problem was approached, which constraints mattered,
+        and what changed as a result.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      {caseStudies.map((caseStudy) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <div class="meta-row">
+              <span class="meta">{caseStudy.data.client}</span>
+              <span class="meta">{caseStudy.data.role}</span>
+            </div>
+            <h2 style="font-size: 1.5rem;">
+              <a href={`/work/${caseStudy.slug}`}>{caseStudy.data.title}</a>
+            </h2>
+            <p>{caseStudy.data.summary}</p>
+            <div class="rule"></div>
+            <div class="stack">
+              <span class="meta">Focus</span>
+              <div class="tag-row">
+                {caseStudy.data.stack.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            </div>
+            <div class="stack">
+              <span class="meta">Outcome</span>
+              <ul class="list">
+                {caseStudy.data.outcome.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Engagement shape</span>
+        <h2>Most useful when the work has genuine complexity.</h2>
+        <p>
+          That usually means ambiguous requirements, operational pressure, and an existing system
+          that needs clearer structure rather than more features.
+        </p>
+        <div class="tag-row">
+          {site.engagementTypes.map((item) => <span class="tag">{item}</span>)}
+        </div>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

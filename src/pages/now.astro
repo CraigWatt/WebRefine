@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const updatedAt = new Date().toLocaleDateString('en-GB', {
+  month: 'long',
+  year: 'numeric'
+});
+---
+
+<BaseLayout title="Now" description="Current focus and ongoing work.">
+  <section class="hero">
+    <span class="eyebrow">Now</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>What is being sharpened right now.</h1>
+      <p class="lede">
+        A lightweight status page that creates recency without pretending the site is a social feed.
+      </p>
+    </div>
+    <div class="meta-row">
+      <span class="meta">Updated {updatedAt}</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">Focus</span>
+          <ul class="list">
+            {site.now.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </article>
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">Why it matters</span>
+          <h2>Recency helps an inbound client understand that the thinking is active.</h2>
+          <p>
+            A good now page should signal motion without becoming performative. It works best when
+            it is specific, brief, and easy to maintain.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

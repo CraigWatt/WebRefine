@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+---
+
+<BaseLayout title="Writing" description="Essays on engineering strategy, post-platform thinking, systems design, and operational judgment.">
+  <section class="hero">
+    <span class="eyebrow">Writing</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Essays, notes, and technical thinking in public.</h1>
+      <p class="lede">
+        The point of the writing is to show how problems are understood. It should feel like the
+        front edge of a consultancy conversation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      {posts.map((post) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <span class="meta">
+              {post.data.publishDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}
+            </span>
+            <h2 style="font-size: 1.5rem;">
+              <a href={`/writing/${post.slug}`}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.summary}</p>
+            <div class="tag-row">
+              {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Contact" description="Direct contact details for consulting and contract work.">
+  <section class="hero">
+    <span class="eyebrow">Contact</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Start with a direct message.</h1>
+      <p class="lede">
+        The site is designed to make a simple next step obvious: if the work needs clarity,
+        structure, or operator-level judgment, send a short brief.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">Email</span>
+          <h2><a href={`mailto:${site.email}`}>{site.email}</a></h2>
+          <p>
+            Use email for consulting, contract, advisory, or project conversations. A few sentences
+            on the problem space is enough to begin.
+          </p>
+        </div>
+      </article>
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">What helps</span>
+          <ul class="list">
+            <li>What problem is in front of you.</li>
+            <li>What is currently not working.</li>
+            <li>What outcome would make the engagement worthwhile.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
