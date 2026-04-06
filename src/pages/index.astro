@@ -26,24 +26,46 @@ const featuredWriting = writing
     </div>
     <div class="hero__actions">
       <a class="button" href="/contact">Talk about an engagement</a>
-      <a class="button-secondary" href="/work">See representative work</a>
+      <a class="button-secondary" href="/services">Explore services</a>
     </div>
   </section>
 
   <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Platform</span>
+        <h2>The public layer is built like the service layer: deliberate and low-drama.</h2>
+      </div>
+      <a href="/platform">Platform page</a>
+    </div>
+    <div class="grid-3">
+      {site.platform.map((item) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Services</span>
+        <h2>Where the consulting work concentrates.</h2>
+      </div>
+      <a href="/services">Services page</a>
+    </div>
     <div class="grid-2">
       <article class="card card--pad-lg">
         <div class="card__inner stack">
-          <span class="meta">What WebRefine is</span>
-          <h2>A consultancy homepage built to earn trust quickly.</h2>
-          <p>
-            WebRefine is not a generic portfolio. It is a narrow, high-signal presentation of how
-            systems are thought through, simplified, and made reliable.
-          </p>
-          <p>
-            The site is intentionally static-first, writing-led, and structured to support future
-            essays, case studies, and build notes without turning into a product disguised as a website.
-          </p>
+          <span class="meta">Service areas</span>
+          <h2>Architectures, delivery paths, and systems that can be operated calmly.</h2>
+          <ul class="list">
+            {site.serviceAreas.map((area) => <li>{area.title}</li>)}
+          </ul>
         </div>
       </article>
       <article class="card card--pad-lg">
@@ -61,16 +83,17 @@ const featuredWriting = writing
   <section class="section">
     <div class="section__head">
       <div class="stack">
-        <span class="eyebrow">Core principles</span>
-        <h2>Signal over decoration.</h2>
+        <span class="eyebrow">Infra</span>
+        <h2>The publishing and deployment path stays small on purpose.</h2>
       </div>
+      <a href="/infra">Infra page</a>
     </div>
     <div class="grid-3">
-      {site.principles.map((principle) => (
+      {site.infra.map((item) => (
         <article class="card">
           <div class="card__inner stack">
-            <h3>{principle.title}</h3>
-            <p>{principle.body}</p>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
           </div>
         </article>
       ))}
@@ -80,16 +103,16 @@ const featuredWriting = writing
   <section class="section">
     <div class="section__head">
       <div class="stack">
-        <span class="eyebrow">Service areas</span>
-        <h2>Where the work tends to concentrate.</h2>
+        <span class="eyebrow">Principles</span>
+        <h2>The site should feel calm, specific, and technically grounded.</h2>
       </div>
     </div>
     <div class="grid-2">
-      {site.serviceAreas.map((area) => (
+      {site.principles.map((principle) => (
         <article class="card">
           <div class="card__inner stack">
-            <h3>{area.title}</h3>
-            <p>{area.body}</p>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
           </div>
         </article>
       ))}

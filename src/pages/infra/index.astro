@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout title="Infra" description="Deployment, publishing workflow, and operational choices behind the site.">
+  <section class="hero">
+    <span class="eyebrow">Infra</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Infrastructure means the site can stay small and keep shipping.</h1>
+      <p class="lede">
+        This layer captures the operational choices behind the public presence: static delivery,
+        low-friction publishing, and a deployment path that does not demand attention.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-3">
+      {site.infra.map((item) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Operational note</span>
+        <h2>Maintenance should stay cheap.</h2>
+        <p>
+          If the publishing path ever becomes louder than the writing itself, the infrastructure has
+          drifted away from its job.
+        </p>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

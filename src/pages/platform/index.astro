@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout title="Platform" description="The platform layer behind WebRefine: site architecture, writing structure, and design system.">
+  <section class="hero">
+    <span class="eyebrow">Platform</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>The public layer is treated like infrastructure, not ornament.</h1>
+      <p class="lede">
+        Platform here means the system that makes the rest of the site work: a small Astro shell,
+        a writing-first content model, and a visual language that stays out of the way.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-3">
+      {site.platform.map((item) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Why it exists</span>
+        <h2>To prove judgment, not just output.</h2>
+        <p>
+          The site should read like a capable engineer built it with restraint. It should make the
+          relationship between ideas, decisions, and delivery visible as quickly as possible.
+        </p>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

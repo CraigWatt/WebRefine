@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { getCollection } from 'astro:content';
+
+const caseStudies = (await getCollection('caseStudies')).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+---
+
+<BaseLayout title="Services" description="Consulting and contract service areas, framed around outcomes and trade-offs.">
+  <section class="hero">
+    <span class="eyebrow">Services</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Consulting services shaped around leverage, not hours.</h1>
+      <p class="lede">
+        The aim is to help teams reduce ambiguity, simplify operational paths, and make better
+        decisions around agentic systems, platform work, cloud infrastructure, and observability.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      {site.serviceAreas.map((area) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <h2 style="font-size: 1.5rem;">{area.title}</h2>
+            <p>{area.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <div class="stack">
+        <span class="eyebrow">Case studies</span>
+        <h2>Representative work that shows the shape of the service.</h2>
+      </div>
+      <a href="/work">Work page</a>
+    </div>
+    <div class="grid-2">
+      {caseStudies.map((caseStudy) => (
+        <article class="card">
+          <div class="card__inner stack">
+            <div class="meta-row">
+              <span class="meta">{caseStudy.data.client}</span>
+              <span class="meta">{caseStudy.data.role}</span>
+            </div>
+            <h3>
+              <a href={`/work/${caseStudy.slug}`}>{caseStudy.data.title}</a>
+            </h3>
+            <p>{caseStudy.data.summary}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Engagement shape</span>
+        <h2>Best suited to work where judgment matters more than throughput.</h2>
+        <ul class="list">
+          {site.engagementTypes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </article>
+  </section>
+</BaseLayout>
