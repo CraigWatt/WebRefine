@@ -7,6 +7,7 @@ This directory contains deployment and operational material for WebRefine.
 - Hosting and deployment notes
 - Content publishing workflow
 - Operational and maintenance guidance
+- GitHub Pages deployment wiring
 
 ## Keep out
 
