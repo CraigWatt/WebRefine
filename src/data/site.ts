@@ -1,7 +1,7 @@
 export const site = {
   name: 'WebRefine',
-  domain: 'webrefine.dev',
-  email: 'hello@webrefine.dev',
+  domain: 'webrefine.co.uk',
+  email: 'hello@webrefine.co.uk',
   tagline:
     'High-signal technical consultancy for agentic engineering, platform simplification, cloud infrastructure, and observability.',
   positioning:
