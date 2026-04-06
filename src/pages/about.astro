@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="About" description="Who WebRefine is for, what it stands for, and why it exists.">
+  <section class="hero">
+    <span class="eyebrow">About</span>
+    <div class="stack" style="gap: 1rem;">
+      <h1>Why this site exists.</h1>
+      <p class="lede">
+        WebRefine is a consultancy homepage for a UK-based engineer who wants the work to read as
+        thoughtful, technical, and useful rather than noisy or overbranded.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">Positioning</span>
+          <p>{site.about.summary}</p>
+          <p>{site.about.focus}</p>
+        </div>
+      </article>
+      <article class="card card--pad-lg">
+        <div class="card__inner stack">
+          <span class="eyebrow">What matters</span>
+          <ul class="list">
+            <li>Clear thinking over generic marketing language.</li>
+            <li>Architecture and operational judgment over surface polish alone.</li>
+            <li>Content that explains how decisions are made.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="card card--pad-lg">
+      <div class="card__inner stack">
+        <span class="eyebrow">Stack</span>
+        <h2>The current implementation is intentionally small.</h2>
+        <div class="grid-2">
+          <div class="stack">
+            <h3>Public site</h3>
+            <ul class="list">
+              <li>Astro</li>
+              <li>Markdown content collections</li>
+              <li>Plain CSS</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <h3>Why that matters</h3>
+            <ul class="list">
+              <li>Fast to load and easy to maintain.</li>
+              <li>Low surface area for future content changes.</li>
+              <li>Enough structure to scale without becoming a CMS project.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</BaseLayout>
